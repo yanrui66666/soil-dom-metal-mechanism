@@ -1,0 +1,7 @@
+interface:
+  display_name: "土壤 DOM–重金属机制判读"
+  short_description: "解释土壤DOM表征、核验文献证据并判读重金属机制与设计实验"
+  default_prompt: "使用 $soil-dom-metal-mechanism 检索和核验文献证据，判读土壤DOM与重金属机制并设计判别实验。"
+
+policy:
+  allow_implicit_invocation: true
