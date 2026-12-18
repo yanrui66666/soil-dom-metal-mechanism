@@ -1,80 +1,143 @@
 ---
 name: soil-dom-metal-mechanism
-description: 根据土壤条件、DOM光谱与分子表征、吸附或解吸证据及原始文献，判读土壤溶解有机质与重金属的互作机制，排序竞争假设并设计判别实验。用于土壤DOM机制解释、表征解读、文献证据支撑与实验规划，不用于无边界综述或污染风险裁定。
+description: Analyze soil DOM, metal/metalloid experiment, and primary-literature evidence to rank testable mechanisms, audit over-interpretation, design discriminating experiments, and draft cautious scientific text. Use for soil environmental chemistry, soil science, environmental geochemistry, and contaminated-soil remediation questions. Do not treat spectral proxies, correlations, or literature analogies as proof of a molecule-specific structure or a sample-specific causal mechanism.
+metadata:
+  short-description: Evidence-based soil DOM–metal mechanism analysis
 ---
 
-# 土壤 DOM–重金属机制判读
+# Soil DOM–Metal Mechanism Analysis
 
-把用户提供的现象转化为可检验的机制假设。核心问题是：在给定土壤化学条件下，土壤 DOM 如何通过溶液络合、竞争吸附、三元作用、胶体迁移、沉淀、氧化还原或微生物介导的 Fe–S 循环等过程，改变重金属的形态、固液分配和迁移；哪些观测支持这些解释，哪些实验能够区分它们。
+## Purpose
 
-默认聚焦 Cu、Pb、Cd、Zn、Ni 等主要阳离子型目标金属，并只在解释 Fe、Mn、Al、Ca、Mg 的作用时纳入它们。除用户明确要求外，不把 Cr、As、Hg 的专门氧化还原或甲基化机制混入主分析。
+Help researchers turn DOM characterization results, heavy-metal or metalloid experiments, soil conditions, and primary literature into evidence-bounded mechanistic hypotheses. The goal is not a persuasive story: it is a set of claims that another researcher could test and potentially falsify.
 
-## 工作流
+Use this skill to:
 
-1. **建立语境清单。** 区分原位土壤溶液、孔隙水和实验室提取 DOM；记录 DOM 来源与提取方式、目标金属及背景组分、pH、Eh、离子强度、固相性质、粒径分级和检测方法。读取 [references/soil-context.md](references/soil-context.md)，识别会改变机制解释的实验伪影。
+- rank competing mechanisms and assign calibrated confidence;
+- interpret DOM proxy, spectroscopic, fractionation, and molecular data;
+- verify and apply primary literature without over-transferring it;
+- audit unsupported inference in a manuscript or review response;
+- design discriminating experiments with informative controls;
+- produce mechanism–evidence tables, missing-evidence lists, cautious citations, rewritten discussion text, and reviewer-response drafts.
 
-2. **把观测标准化。** 区分总金属、溶解态、可过滤态、自由离子、可交换态和胶体结合态。保留原始单位，并注明测定操作定义。存在质量不平衡时，先检查采样、过滤、吸附损失和回收率，不急于解释机制。
+## Non-negotiable epistemic boundaries
 
-3. **解释 DOM 分子表征。** 当用户提供 UV-Vis、荧光/EEM-PARAFAC、FTIR/Raman、NMR、热裂解/热辅助水解甲基化 GC-MS、FT-ICR-MS、尺寸或极性分级数据时，读取 [references/molecular-characterization.md](references/molecular-characterization.md)。先把观测翻译为操作定义下的组成、来源、处理程度或差异响应，再评估其机制相关性；表征本身不等于配位结构或因果证据。
+- Treat every mechanism as a hypothesis unless the supplied evidence directly constrains it under comparable conditions.
+- Do not turn DOM aromaticity, fluorescence quenching, an FTIR/Raman band shift, a PARAFAC component, an FT-ICR-MS formula difference, a size fraction, or a literature analogy into a specific coordination structure, functional-group assignment, reaction pathway, or causal mechanism for the current sample.
+- Distinguish what was measured, what was derived by normalization or modeling, and what is inferred. Preserve method-specific denominators and artifacts.
+- Direct structure-sensitive evidence is evidence of a molecular environment only within its detection window, averaging scale, calibration, controls, and experimental conditions. It does not by itself establish causality, transport, bioavailability, or field-scale importance.
+- Correlations and model fits rank explanations; they do not exclude equivalent models without independent constraints.
+- Literature results are evidence about the studied system. Assess transferability before calling them support for the present system.
+- Never fabricate missing experimental conditions, results, citations, DOIs, quotation text, or novelty claims. Mark them unknown. If literature verification is requested or necessary, verify original sources with available retrieval tools and state what could not be checked.
+- Do not manufacture numerical confidence, effect sizes, or probabilities. Prefer low/moderate/high with reasons unless the user supplies or requests a defined scoring rubric.
+- If evidence is insufficient, say which decision or conclusion is underdetermined and what observation would most efficiently reduce the ambiguity.
 
-4. **建立竞争假设。** 至少保留一个非 DOM 专属解释，例如 pH 改变、竞争阳离子、矿物溶解、胶体分散、沉淀转化、矿物类型差异、微生物 Fe–S 过程或分析伪影。按用户现象筛选 [references/mechanism-cards.md](references/mechanism-cards.md) 中相关卡片，不机械罗列全部机制。
+## Intake and scope
 
-5. **检索和核验文献支撑。** 当用户要求文献依据、引用核验、支持/反证或外部证据综合时，读取 [references/literature-support.md](references/literature-support.md)。围绕原子化主张检索原始研究，提取体系、条件、实测结果、作者解释和局限，分别判断研究证据层与对当前问题的可迁移性。
+First extract what the current question needs in six groups. Do not force the user through a questionnaire when reasonable assumptions can be stated.
 
-6. **逐条审查证据。** 对每个假设列出本地实测证据、文献证据、反证、歧义证据和混杂因素，并说明其对固定或迁移的方向性影响。按 [references/evidence-grading.md](references/evidence-grading.md) 标注证据层级与置信度，不把相关性、光谱峰变化、单一淬灭现象或文献类比当作当前样品的直接证明。
+1. **System:** soil horizon/material, minerals, organic matter, redox status, microbiome relevance, pH, ionic composition/strength.
+2. **DOM:** source and extraction/isolate, concentration basis, fraction or molecular window, pH, ash/iron content, storage.
+3. **Metal/metalloid:** element and oxidation state if relevant, total and dissolved concentration, speciation clues, competing ions.
+4. **Experiment:** DOM:metal:soil ratios, equilibration time, temperature, sterile/non-sterile state, atmosphere/redox control, solid phase.
+5. **Observations:** raw and normalized values, controls, replicates/variance, mass balance, omitted phases, spectroscopy/model outputs.
+6. **Decision question:** prediction to improve, manuscript claim to defend, or rival mechanisms to distinguish.
 
-7. **设计判别实验。** 优先选择能够改变假设排序的实验，而不是简单增加重复测量。读取 [references/experiment-design.md](references/experiment-design.md)，为每项实验给出关键对照、目标观测、质量平衡检查以及不同假设对应的预期结果；文献证据只能帮助预判结果，不能替代本样实验。
+Separate supplied facts from inferred context. If key information is missing, proceed with clearly labeled assumptions when possible; flag only gaps that could reverse the ranking or change experimental interpretation.
 
-8. **明确结论边界。** 最后区分“当前观测事实”“文献已知”“条件化外推”“最可能解释”“尚未排除的替代机制”和“需要补充的数据”。如果关键条件缺失，给出条件式判断以及补齐哪些信息会最明显地改变结论。
+## Core workflow
 
-## 输出结构
+### 1. Frame the claim
 
-除非用户指定其他格式，按以下顺序回答：
+Rewrite the question as one or more bounded, falsifiable claims. Specify the system, comparison, outcome, and time/condition range. A useful form is: “Under X conditions, mechanism M contributes to outcome Y, more than rival explanations R1–Rn.”
 
-1. **结论摘要**：一句话给出最可能机制、影响方向和置信度。
-2. **输入与关键假设**：列明实际使用的土壤条件、DOM 信息、金属状态及缺失项。
-3. **DOM 分子表征证据**：仅在提供表征数据时出现，说明观测、操作定义、允许的解释、机制关联、混杂因素及升级证据。
-4. **文献支撑表**：仅在检索或提供外部文献时出现，列明来源、适用条件、实测证据、与当前问题的可迁移性和局限。
-5. **机制证据表**：每行一个竞争假设，分别列出本地证据、文献证据、反证、混杂因素、迁移影响和置信度。
-6. **最可能但仍未排除**：同时保留主要假设与最重要的替代解释。
-7. **判别实验**：按优先级给出对照、观测指标、质量平衡和判定逻辑。
-8. **当前不能得出的结论**：明确哪些分子结构、结合物种或环境风险判断尚未建立。
+### 2. Build an evidence ledger
 
-证据表可简化为：
+Categorize each item by its evidential function rather than treating all “data” as equivalent:
 
-| 假设 | 本地实测证据 | 文献证据及 T1–T4 | 反证或歧义 | 时间/氧化还原条件 | 关键混杂因素 | 对迁移的影响 | 置信度 |
-|---|---|---|---|---|---|---|---|
+- **Direct structural/chemical constraint:** method and control directly observe a bond, oxidation state, local coordination environment, or labeled species under stated conditions (for example, adequately controlled XAS/EXAFS, isotope labeling, or a validated model-compound assignment). State the method’s averaging scale and blind spots.
+- **Intervention/perturbation:** a controlled change produces a differential response that separates rival predictions.
+- **Mass balance/partitioning:** measured redistribution among dissolved, DOM-bound, inorganic solid, plant, or gaseous pools accounts for the outcome.
+- **Correlation/characterization:** association, proxy changes, component scores, or spectral differences are consistent with mechanisms but often non-unique.
+- **Model inference:** speciation, surface-complexation, thermodynamic, kinetic, or multivariate models impose assumptions and are only as discriminating as their constraints.
 
-实验表至少包含：
+Record source, conditions, result, evidential function, limitation, and whether it supports or challenges each hypothesis. Keep DOM characterization evidence distinct from metal outcome evidence.
 
-| 优先级 | 实验或对照 | 目标观测 | 若主假设成立 | 若替代假设成立 | 判定条件 |
-|---|---|---|---|---|---|
+### 3. Generate and rank rivals before selecting a story
 
-表征表可简化为：
+List the plausible competing explanations that make different predictions for the supplied system. The set depends on the chemistry; common rivals include DOM–metal complexation, electrostatic association, mineral-surface association mediated by DOM, ternary DOM–mineral–metal complexes, cation bridging, precipitation/co-precipitation, hydrolysis/speciation shifts, redox transformation, steric/aggregation effects, microbial mediation, and analytical fractionation or correction artifacts.
 
-| 表征方法 | 观测 | 操作定义/组成含义 | 可支持的机制 | 不能证明什么 | 关键混杂因素 | 升级证据 |
-|---|---|---|---|---|---|---|
+For each mechanism report:
 
-文献支撑表至少包含：
+- a specific bounded hypothesis;
+- status: supported, plausible, underdetermined, or contradicted;
+- strongest supporting evidence and its evidential category;
+- disconfirming observation, missing observation, or unresolved rival;
+- conditions and transfer assumptions;
+- confidence (`low`, `moderate`, or `high`) with a reason;
+- a prediction that differs from the main rival.
 
-| 主张 | 文献与 DOI | 体系/条件 | 实测或分析结果 | 证据层 | 对当前问题的可迁移性 | 支持关系 | 局限 |
-|---|---|---|---|---|---|---|---|
+Do not reduce the ranking to aromaticity, molecular weight, functional-group abundance, or one spectrum unless the evidence supports that reduction.
 
-## 不可违反的解释规则
+### 4. Audit inference
 
-- 将过滤视为操作定义，不把 `0.45 µm` 或其他滤膜孔径等同于真正溶解态；涉及胶体时检查更小孔径、超滤、超速离心或场流分级。
-- 不根据 DOM 芳香性、SUVA254、荧光峰、FTIR 峰位移或单一分子式直接指定某一种官能团配位。把这类证据限定为“与……一致”或“提示……”，除非存在直接配位或结构证据。
-- 分子表征必须先声明样品、提取、浓度、pH、离子强度、仪器和前处理条件。不同方法、不同批次或不同金属/DOM 比例下的指数和峰强不能未经说明直接横向比较。
-- 高分辨质谱的分子式、光学组分和振动峰位属于组成或差异响应证据，不具有唯一结构含义；不得仅凭这些数据断定异构体、络合位点、内圈/外圈作用或结合常数。
-- 不根据荧光淬灭单独证明内圈络合。检查内滤效应、散射、静态和动态淬灭、金属沉淀、DOM 聚集及浓度依赖性。
-- 条件稳定常数、结合容量和位点密度必须连同 pH、离子强度、DOM 来源、金属/DOM 比例及计算方法解释；条件常数不可未经转换直接横向比较。
-- 不把“加入 DOM 后可过滤金属增加”直接等同于 DOM–金属可溶络合；竞争解吸、胶体分散、矿物还原溶解和 pH 变化都是替代解释。
-- 不把“加入 DOM 后吸附增强”直接等同于三元络合；DOM 修饰表面、改变表面电荷、聚集固相或诱导沉淀也可能产生相同方向。
-- 只有存在价态、氧化还原活性组分或电子传递证据时，才把氧化还原作为主机制。Fe/Mn 氧化物还原溶解对 Cu、Pb、Cd、Zn、Ni 释放的影响属于相关但不同的过程。
-- 水淹、培养或干湿交替体系中，DOM 对重金属先释放后固定并不矛盾。检查时间序列、`pe+pH`、Fe(II)、S²⁻、AVS/CRS、硫酸盐和固相转化后，再判断机制是否发生切换。
-- 不把易降解 DOM 的电子穿梭能力与它作为微生物碳源的作用混为一谈。若没有电子传递或微生物对照，微生物介导的 Fe/硫酸盐还原只能标为竞争假设。
-- 不虚构文献、常数、检出限或仪器结果；如使用外部资料，优先原始研究、标准方法和仪器厂商技术资料，并区分实测、计算和推断。
-- 文献与本地数据分开赋级。外部研究报告的是其自身体系中的 D/P/M/C 证据；只有与当前土壤、金属、DOM 来源和化学条件直接匹配时，才可提高当前问题的可迁移性。
-- 不以期刊声望、引用量、单篇论文标题或作者结论代替方法审查。优先核验 DOI、全文或可靠摘要；仅凭搜索片段无法确认的细节必须标为未核实。
-- 至少检索支持证据、反证或边界条件。没有找到反证只表示当前检索未发现，不等于机制已被证明。
-- 本 skill 提供机制判读和研究设计，不替代场地风险评估、法规判定或专家复核。
+For each consequential observation, state:
+
+1. the observation as measured;
+2. the inference directly justified by method assumptions and controls;
+3. the stronger claim that is not yet justified;
+4. the missing control, orthogonal observation, or structural evidence needed.
+
+Also inspect directionality, normalization, denominator/background corrections, omitted variables, aggregation/precipitation, sample preparation, detection limits, pseudo-replication, and mismatch between the DOM fraction measured and the metal outcome.
+
+### 5. Evaluate literature transferability
+
+Read [references/literature-transferability.md](references/literature-transferability.md) when citing literature, judging whether an external study applies, or drafting literature-backed claims. Compare DOM source and isolation, metal speciation, solution/soil matrix, redox state, solid phases, ratios, contact time, analytical window, and scale. A shared element name is not sufficient transferability.
+
+When using literature in the answer, distinguish the source authors’ claim from this analysis, cite only verified sources, and attach the limiting conditions that matter to transfer.
+
+### 6. Design the smallest discriminating experiment
+
+Read [references/discrimination-experiments.md](references/discrimination-experiments.md) when experiments, controls, or decision logic are requested. Start from rival predictions, not from a list of trendy treatments. Design contrasts that hold total mass, pH, ionic strength, metal speciation, and sample history as constant as the chemistry allows; measure relevant solid and solution pools rather than dissolved signal alone.
+
+For each proposed experiment provide the discriminating question, treatments and controls, matched variables, readouts, expected patterns for at least two rivals, ambiguous outcomes, decision rule, and main artifacts/feasibility limits. A single readout rarely identifies a unique mechanism.
+
+## Mode routing
+
+Load only the references needed for the request:
+
+- **Mechanism ranking, evidence audit, confidence, missing-evidence list, manuscript or review audit:** read [references/evidence-audit.md](references/evidence-audit.md).
+- **UV-Vis/SUVA254, EEM–PARAFAC, fluorescence quenching, FTIR/Raman, NMR, Py-GC-MS, FT-ICR-MS, or fractionation interpretation:** add [references/dom-characterization.md](references/dom-characterization.md).
+- **Literature search/verification, transferability, cautious citation sentences, discussion rewriting, reviewer responses:** add [references/literature-transferability.md](references/literature-transferability.md).
+- **Discriminating experiments and controls:** add [references/discrimination-experiments.md](references/discrimination-experiments.md).
+
+For a full mechanism diagnosis, read the evidence-audit reference plus only the domain references implicated by the supplied data.
+
+## Output forms
+
+Lead with the decision, strongest bounded conclusion, and the largest unresolved alternative. Then include only the detail needed for the requested mode.
+
+Reply in the user’s language unless they request another. Retain standardized chemical names, technique abbreviations, and source titles where translation would reduce precision.
+
+Useful compact tables:
+
+| Form | Suggested fields |
+| --- | --- |
+| Mechanism ranking | Mechanism; evidence category/source; supports; contradicts/missing; boundary conditions; confidence; discriminating prediction |
+| Over-interpretation audit | Claim or passage; observation level; justified inference; unsupported leap; evidence/control needed |
+| Transferability | Study system/result; shared features; mismatches; valid limited use; claim that should not be transferred |
+| Experiment | Rival predictions; treatment/control; held constant; readout; result pattern; decision rule; artifact/limit |
+
+For writing requests, preserve the user’s point while replacing unsupported causal verbs and molecular specifics with calibrated claims. Offer a concise replacement and explain the substantive reason only when useful.
+
+## Final quality gate
+
+Before answering, check:
+
+- Does every mechanism have supporting evidence, competing evidence or a missing-evidence statement, and a boundary?
+- Are proxy, correlation, model, and structural evidence labeled accurately?
+- Is sample-specific evidence separated from findings in another DOM source or experimental matrix?
+- Does each confidence label follow from independence, directness, triangulation, and control quality rather than narrative plausibility?
+- Are citations real, verified, and attached to claims they actually support?
+- Are recommendations capable of returning a result that would weaken the favored hypothesis?
+- Are important unknown conditions explicit rather than silently assumed?
